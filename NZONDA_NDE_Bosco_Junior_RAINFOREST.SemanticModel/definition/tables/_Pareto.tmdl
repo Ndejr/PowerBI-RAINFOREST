@@ -1,0 +1,60 @@
+table _Pareto
+	lineageTag: b8f22ff9-2820-4649-9c4c-ea8389615b7e
+
+	measure Pourcentage = .8
+		formatString: 0\ %;-0\ %;0\ %
+		lineageTag: 4119ec01-ab9e-4bc5-a4c7-c101981eb64b
+
+	measure 'Cumul CA %' =
+			
+			IF(
+			    HASONEVALUE('clients'[nom_client]),
+			    VAR CurrentRank =
+			        RANKX(
+			            ALLSELECTED('clients'[nom_client]),
+			            CALCULATE(SUM(ventes[CA])),
+			            ,
+			            DESC
+			        )
+			    VAR Cumul =
+			        CALCULATE(
+			            SUM(ventes[CA]),
+			            FILTER(
+			                ALLSELECTED('clients'[nom_client]),
+			                RANKX(
+			                    ALLSELECTED('clients'[nom_client]),
+			                    CALCULATE(SUM(ventes[CA])),
+			                    ,
+			                    DESC
+			                ) <= CurrentRank
+			            )
+			        )
+			    VAR TotalCA =
+			        CALCULATE(
+			            SUM(ventes[CA]),
+			            ALLSELECTED('clients'[nom_client])
+			        )
+			    RETURN
+			        DIVIDE(Cumul, TotalCA),
+			    1
+			)
+		formatString: #,0\ %;-#,0\ %;#,0\ %
+		lineageTag: 3e6f3566-654e-4653-883c-bb9508555762
+
+	column Column
+		formatString: 0
+		lineageTag: 8cea179b-24da-4620-9282-cf775cbf078a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Pareto = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 31740509675d44398bddda7cb49dc90a
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

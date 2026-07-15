@@ -1,0 +1,123 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 505.63236753667343,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 823.05055798751494,
+            "y": 0
+          },
+          "nodeIndex": "clients",
+          "nodeLineageTag": "d4968c77-03ca-4654-9814-d1bb4aab0413",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 23.958663503061203,
+            "y": 0
+          },
+          "nodeIndex": "produits",
+          "nodeLineageTag": "59e08817-edd5-4a96-a602-7886f16870fe",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 422.79994417166864,
+            "y": 7.046665736194484
+          },
+          "nodeIndex": "ventes",
+          "nodeLineageTag": "d143b982-dc8f-45a8-b12b-c54a4d7291fc",
+          "size": {
+            "height": 171,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 45.861439779351826,
+            "y": 315.77329797539022
+          },
+          "nodeIndex": "Icones_Familles",
+          "nodeLineageTag": "9e0a0233-02c3-49bf-a96a-0113192e7b53",
+          "size": {
+            "height": 145,
+            "width": 239.63733258895559
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 818.8225585457983,
+            "y": 308.64395924531811
+          },
+          "nodeIndex": "pays",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 453.918545291221,
+            "y": 453.4447381830629
+          },
+          "nodeIndex": "Calendrier",
+          "nodeLineageTag": "c4821c39-acf2-4eac-83be-17170ab2cba8",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 1083.0918944844536,
+            "y": 226.72236909153145
+          },
+          "nodeIndex": "_mesures",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1343.1332309813924,
+            "y": 226.72236909153145
+          },
+          "nodeIndex": "_Pareto",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Toutes les tables",
+      "zoomValue": 63.2870877232341,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Toutes les tables",
+  "defaultDiagram": "Toutes les tables"
+}

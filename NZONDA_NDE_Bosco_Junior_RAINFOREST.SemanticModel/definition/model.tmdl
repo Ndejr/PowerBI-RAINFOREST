@@ -1,0 +1,25 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["clients","produits","ventes","Icones_Familles","pays"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table clients
+ref table produits
+ref table ventes
+ref table Icones_Familles
+ref table pays
+ref table Calendrier
+ref table _mesures
+ref table _Pareto
+
+ref cultureInfo fr-FR
+

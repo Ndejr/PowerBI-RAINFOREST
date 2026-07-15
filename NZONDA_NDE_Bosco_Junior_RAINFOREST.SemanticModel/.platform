@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "NZONDA_NDE_Bosco_Junior_RAINFOREST"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7c2a7b5d-3a3d-4a0d-ac7e-4fa5320c7267"
+  }
+}

@@ -1,0 +1,55 @@
+table pays
+	lineageTag: f4b20f34-58bd-4a4c-a593-5adf66639324
+
+	column Country
+		dataType: string
+		lineageTag: 0584f487-a1cb-48eb-b11c-c63a9bf0376c
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_pays
+		dataType: string
+		lineageTag: 8810a7fb-4915-4ef8-9883-b30632ed450a
+		summarizeBy: none
+		sourceColumn: code_pays
+
+		annotation SummarizationSetBy = Automatic
+
+	column Continent
+		dataType: string
+		lineageTag: cb156af0-9521-4f21-ba6b-1489a6bac83f
+		summarizeBy: none
+		sourceColumn: Continent
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'URL Drapeau'
+		dataType: string
+		lineageTag: 6f42a40f-5927-4f5a-87e5-7cc1cf342a8c
+		dataCategory: ImageUrl
+		summarizeBy: none
+		sourceColumn: URL Drapeau
+
+		annotation SummarizationSetBy = Automatic
+
+	partition pays = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Nde Jr\OneDrive\Bureau\Exam PowerBI\Dim_Pays_du_Monde.csv"),[Delimiter=";", Columns=6, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Type modifié" = Table.TransformColumnTypes(Source,{{"Column1", type text}, {"Column2", type text}, {"Column3", type text}, {"Column4", type text}, {"Column5", type text}, {"Column6", type text}}),
+				    #"En-têtes promus" = Table.PromoteHeaders(#"Type modifié", [PromoteAllScalars=true]),
+				    #"Type modifié1" = Table.TransformColumnTypes(#"En-têtes promus",{{"Country", type text}, {"Pays", type text}, {"Code ISO Alpha2", type text}, {"Code ISO Alpha3", type text}, {"Continent", type text}, {"URL Drapeau", type text}}),
+				    #"Colonnes supprimées" = Table.RemoveColumns(#"Type modifié1",{"Pays", "Code ISO Alpha3"}),
+				    #"Colonnes renommées" = Table.RenameColumns(#"Colonnes supprimées",{{"Code ISO Alpha2", "code_pays"}})
+				in
+				    #"Colonnes renommées"
+
+	changedProperty = Name
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,20 @@
+relationship AutoDetected_a59575b9-cb9e-47fe-9956-2cc5ead3af10
+	fromColumn: ventes.id_client
+	toColumn: clients.id_client
+
+relationship AutoDetected_260f6a28-2d44-462e-8afd-ef34ac0d4db6
+	fromColumn: ventes.id_produit
+	toColumn: produits.id_produit
+
+relationship AutoDetected_2f158150-4dcb-4fa2-a371-cf8f8ceddc40
+	fromColumn: produits.famille_produit
+	toColumn: Icones_Familles.famille_produit
+
+relationship 98e2642a-63f4-3e91-00d7-d9044f0c7746
+	fromColumn: clients.pays
+	toColumn: pays.Country
+
+relationship 274800ba-62d9-bbf5-7074-266b1acd25a7
+	fromColumn: ventes.date_achat
+	toColumn: Calendrier.Date
+

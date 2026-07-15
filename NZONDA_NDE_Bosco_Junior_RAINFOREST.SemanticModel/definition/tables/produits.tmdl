@@ -1,0 +1,73 @@
+table produits
+	lineageTag: 59e08817-edd5-4a96-a602-7886f16870fe
+
+	column id_produit
+		dataType: int64
+		formatString: 0
+		lineageTag: f0161522-9ec5-440b-8d34-87370ab2c2a3
+		summarizeBy: none
+		sourceColumn: id_produit
+
+		annotation SummarizationSetBy = Automatic
+
+	column prix_unitaire
+		dataType: decimal
+		formatString: #,0\ "€";-#,0\ "€";#,0\ "€"
+		lineageTag: 150771ee-b63e-4e45-83fe-217cd15e0aa4
+		summarizeBy: sum
+		sourceColumn: prix_unitaire
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_produit
+		dataType: string
+		lineageTag: 650ae48a-461f-48c8-bec5-6ec6f829934e
+		summarizeBy: none
+		sourceColumn: nom_produit
+
+		annotation SummarizationSetBy = Automatic
+
+	column famille_produit
+		dataType: string
+		lineageTag: 09493dea-1e68-4318-8722-584f8edaddca
+		summarizeBy: none
+		sourceColumn: famille_produit
+
+		annotation SummarizationSetBy = Automatic
+
+	column couleur
+		dataType: string
+		lineageTag: 12d9a7eb-9f32-4ec4-a246-33a90a5468ee
+		summarizeBy: none
+		sourceColumn: couleur
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_fournisseur
+		dataType: string
+		lineageTag: d2b9e452-f44a-47dd-93c4-d8efda055de5
+		summarizeBy: none
+		sourceColumn: nom_fournisseur
+
+		annotation SummarizationSetBy = Automatic
+
+	partition produits = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Nde Jr\OneDrive\Bureau\Exam PowerBI\4_Rainforest_Dim_Produits.xlsx"), null, true),
+				    produits_Sheet = Source{[Item="produits",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(produits_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"id_produit", Int64.Type}, {"prix_unitaire", Int64.Type}, {"nom_produit", type text}, {"famille_produit", type text}, {"couleur", type text}, {"nom_fournisseur", type text}}),
+				    #"Type modifié1" = Table.TransformColumnTypes(#"Type modifié",{{"prix_unitaire", Currency.Type}}),
+				    #"Type modifié2" = Table.TransformColumnTypes(#"Type modifié1",{{"prix_unitaire", Int64.Type}}),
+				    #"Type modifié3" = Table.TransformColumnTypes(#"Type modifié2",{{"prix_unitaire", Currency.Type}})
+				in
+				    #"Type modifié3"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

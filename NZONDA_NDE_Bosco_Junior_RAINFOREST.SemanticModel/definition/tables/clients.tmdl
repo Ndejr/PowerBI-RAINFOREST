@@ -1,0 +1,59 @@
+table clients
+	lineageTag: d4968c77-03ca-4654-9814-d1bb4aab0413
+
+	column id_client
+		dataType: int64
+		formatString: 0
+		lineageTag: f9e326dd-1372-485d-8c70-b8b7f84ca5f0
+		summarizeBy: none
+		sourceColumn: id_client
+
+		annotation SummarizationSetBy = Automatic
+
+	column nom_client
+		dataType: string
+		lineageTag: d7543eb0-4b12-4abd-a2cb-a0441f978ec2
+		summarizeBy: none
+		sourceColumn: nom_client
+
+		annotation SummarizationSetBy = Automatic
+
+	column code_pays
+		dataType: string
+		lineageTag: 036813d0-4602-48f4-ae28-106facb74b10
+		summarizeBy: none
+		sourceColumn: code_pays
+
+		annotation SummarizationSetBy = Automatic
+
+	column pays
+		dataType: string
+		lineageTag: 33d22738-d6aa-4432-bbae-7c493f1b9151
+		summarizeBy: none
+		sourceColumn: pays
+
+		annotation SummarizationSetBy = Automatic
+
+	column ville
+		dataType: string
+		lineageTag: 9bd707bc-6016-4df7-880b-5545824b833d
+		summarizeBy: none
+		sourceColumn: ville
+
+		annotation SummarizationSetBy = Automatic
+
+	partition clients = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\Nde Jr\OneDrive\Bureau\Exam PowerBI\4_Rainforest_Dim_Clients.xlsx"), null, true),
+				    clients_Sheet = Source{[Item="clients",Kind="Sheet"]}[Data],
+				    #"En-têtes promus" = Table.PromoteHeaders(clients_Sheet, [PromoteAllScalars=true]),
+				    #"Type modifié" = Table.TransformColumnTypes(#"En-têtes promus",{{"id_client", Int64.Type}, {"nom_client", type text}, {"code_pays", type text}, {"pays", type text}, {"ville", type text}})
+				in
+				    #"Type modifié"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

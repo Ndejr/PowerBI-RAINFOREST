@@ -1,0 +1,53 @@
+table _mesures
+	lineageTag: 87a691dd-d97b-4c46-bb28-19bd59db2c4a
+
+	measure CA_Mensuel = SUM(ventes[CA]) / DISTINCTCOUNT(Calendrier[Année Mois])
+		formatString: #,0\ "€";-#,0\ "€";#,0\ "€"
+		lineageTag: de0f431e-d406-46aa-a3d1-62a0bb5d5d4e
+
+	measure 'CA Trimestriel' =
+			
+			CALCULATE(
+			    SUM(ventes[CA]),
+			    DATESQTD(Calendrier[Date])
+			)
+		formatString: #,0\ "€";-#,0\ "€";#,0\ "€"
+		lineageTag: a5504ae6-f727-4d2b-b3ca-f4951bfa9154
+
+	measure OBJ_Mois = ```
+			8500 
+			```
+		formatString: 0
+		lineageTag: 01de40f8-eef2-4db4-a08a-00e4325a68aa
+
+	measure CA_Total = SUM(ventes[CA])
+		formatString: #,0.###############\ "€";-#,0.###############\ "€";#,0.###############\ "€"
+		lineageTag: 2af755a3-62b5-4311-8ecd-8dc1de3827ac
+
+		annotation PBI_FormatHint = {"currencyCulture":"fr-FR"}
+
+	measure OBJ_Trim = 8500 * 3
+		formatString: 0
+		lineageTag: 8a153502-61a1-4a4f-991f-297ab3c533f9
+
+	measure 'Variation CA Trim' = [CA_Total] - CALCULATE([CA_Total], PREVIOUSQUARTER(Calendrier[Date]))
+		formatString: #,0\ "€";-#,0\ "€";#,0\ "€"
+		lineageTag: a54ad03b-6db5-4ce2-9b85-f95c14fe6e5c
+
+	column Column
+		formatString: 0
+		lineageTag: 082bc259-e4f4-4481-975a-ab120ff80e7c
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Column]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _mesures = calculated
+		mode: import
+		source = Row("Column", BLANK())
+
+	annotation PBI_Id = 8408724113344bc1a9fc132744737385
+
+	annotation 436ba87b-9c83-4389-a31b-ebd06a36be98 = {"Expression":""}
+

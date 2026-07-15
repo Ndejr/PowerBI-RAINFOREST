@@ -1,0 +1,215 @@
+table Calendrier
+	lineageTag: c4821c39-acf2-4eac-83be-17170ab2cba8
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: Short Date
+		lineageTag: bec1a7f8-f524-487c-90cb-f8ee261989dd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column @Année
+		lineageTag: 078cd36b-bc96-491d-91e3-005866c3bbe9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [@Année]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rang Année'
+		formatString: 0
+		lineageTag: 751739fd-7e7e-47ff-b083-b90a7267deb4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Rang Année]
+
+		annotation SummarizationSetBy = Automatic
+
+	column @Semestre
+		lineageTag: 1da589d6-a2a1-4049-94bd-616c35c8d7a9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [@Semestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Année Semestre'
+		lineageTag: 09d57af6-4eb1-4385-b442-2fa65ae5d192
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Année Semestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rang Semestre'
+		formatString: 0
+		lineageTag: 7956d115-eb1f-4cab-a0a6-4cd621d98522
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Rang Semestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column @Trimestre
+		lineageTag: 05637a5e-dec4-4def-9a41-0db28e6c4722
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [@Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Année Trimestre'
+		lineageTag: 07e2d990-f7a5-46dd-8604-04edf5d55c80
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Année Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rang Trimestre'
+		formatString: 0
+		lineageTag: 9746473d-d4fa-45f7-9b57-2a8bacf77a12
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Rang Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column @Mois
+		lineageTag: 41ab57d1-c271-4b21-b22f-671f824e1537
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [@Mois]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Année Mois'
+		lineageTag: 9a8c3e38-811f-4a46-957a-6a0f7817e44f
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Année Mois]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rang Mois'
+		formatString: 0
+		lineageTag: 66d95e3b-54a4-4f93-beda-2fa33e7dd474
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Rang Mois]
+
+		annotation SummarizationSetBy = Automatic
+
+	column @Semaine
+		lineageTag: 775331a6-0121-4382-8c4b-4411d824254d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [@Semaine]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Année Semaine'
+		lineageTag: 1198cff0-5f49-476b-a249-0bdb70c3377b
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Année Semaine]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rang Semaine'
+		formatString: 0
+		lineageTag: 8c2e62fc-4de8-4d9a-b016-f097edd95993
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Rang Semaine]
+
+		annotation SummarizationSetBy = Automatic
+
+	column '@Mois Lettre'
+		lineageTag: 6baf3964-07dc-48b3-8226-9c08c554fd02
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [@Mois Lettre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column '@Jour Mois'
+		lineageTag: eb80ff9d-f3d9-4313-a947-23cb0304ab67
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [@Jour Mois]
+
+		annotation SummarizationSetBy = Automatic
+
+	column '@Jour Semaine'
+		formatString: 0
+		lineageTag: 3d1fd5a4-92fb-4f44-9e45-a6492493cdad
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [@Jour Semaine]
+
+		annotation SummarizationSetBy = Automatic
+
+	column '@Jour Lettre'
+		lineageTag: ba85b6d4-6259-410f-adf9-3e653ef7cae9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [@Jour Lettre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Année Jour'
+		lineageTag: ef53dc15-083f-48a6-b71b-d0bca08830a4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Année Jour]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Rang Jour'
+		formatString: 0
+		lineageTag: 4fd15948-7627-4d81-a466-3fa190da2ac5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Rang Jour]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendrier = calculated
+		mode: import
+		source = ```
+				
+				VAR 
+				Base = YEAR(MINX(CALENDARAUTO(), [Date]))
+				RETURN
+				ADDCOLUMNS(
+				    CALENDARAUTO(),
+				    "@Année",          FORMAT([Date], "YYYY"),
+				    "Rang Année",      YEAR([Date]) - Base + 1,
+				    "@Semestre",       IF(MONTH([Date]) <= 6, "S1", "S2"),
+				    "Année Semestre",  YEAR([Date]) & "-" & IF(MONTH([Date]) <= 6, "S1", "S2"),
+				    "Rang Semestre",   (YEAR([Date]) - Base) * 2 + IF(MONTH([Date]) <= 6, 1, 2),
+				    "@Trimestre",      FORMAT([Date], "TQ"),
+				    "Année Trimestre", FORMAT([Date], "YYYY-TQ"),
+				    "Rang Trimestre",  (YEAR([Date]) - Base) * 4 + QUARTER([Date]),
+				    "@Mois",           FORMAT([Date], "MM"),
+				    "@Mois Lettre" ,   FORMAT([Date],"MMMM"),
+				    "Année Mois",      FORMAT([Date], "YYYY-MM"),
+				    "Rang Mois",       (YEAR([Date]) - Base) * 12 + MONTH([Date]),
+				    "@Semaine",        FORMAT(WEEKNUM([Date], 2), "00"),
+				    "Année Semaine",   YEAR([Date]) & "-" & FORMAT(WEEKNUM([Date], 2), "00"),
+				    "Rang Semaine",    (YEAR([Date]) - Base) * 52 + WEEKNUM([Date], 2),
+				    "@Jour Mois" ,     FORMAT([Date],"DD"),
+				    "@Jour Semaine" ,  WEEKDAY([Date], 2),
+				    "@Jour Lettre" ,  FORMAT([Date],"DDDD"),
+				    "Année Jour" ,    FORMAT([Date],"YYYY-MM-DD"),
+				    "Rang Jour" ,     INT([Date] - DATE(Base, 1, 1)) + 1
+				)
+				```
+
+	annotation PBI_Id = 4c1e6644c79848c6b9e8ac36f4619066
+

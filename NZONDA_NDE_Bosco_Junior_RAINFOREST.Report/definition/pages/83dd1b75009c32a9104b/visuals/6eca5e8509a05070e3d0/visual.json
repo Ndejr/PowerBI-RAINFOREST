@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.10.0/schema.json",
+  "name": "6eca5e8509a05070e3d0",
+  "position": {
+    "x": 198.360843607327,
+    "y": 160.50572078150125,
+    "z": 10000,
+    "height": 95.394909521080933,
+    "width": 766.18768599471355,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "En",
+                    "textStyle": {
+                      "fontFamily": "Times New Roman",
+                      "fontSize": "14pt",
+                      "color": "#ffffff"
+                    }
+                  },
+                  {
+                    "value": " 2024, le CA est resté faible et en dessous de la moyenne de 8 973 €. Puis Fort rebond en 2025 avec un pic de 17 810 € en mars. nous notons aussi Minimum historique : 4 732 € (jan. 2025). en 2025 le CA est majoritairement au dessus de la moyen ",
+                    "textStyle": {
+                      "fontFamily": "Times New Roman",
+                      "fontSize": "16pt",
+                      "color": "#ffffff"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
